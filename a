@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de Taller - Colegio Salesiano Deán Funes</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f2f4f8;
+      color: #222;
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0b2c4d, #134f7c);
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      max-width: 850px;
+      margin: auto;
+      font-size: 16px;
+      color: #e8eef5;
+    }
+
+    .contenedor {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 15px;
+    }
+
+    .intro {
+      background: white;
+      border-left: 6px solid #d8a735;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+
+    .tarjeta {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.10);
+      border-top: 5px solid #134f7c;
+    }
+
+    .tarjeta h2 {
+      color: #0b2c4d;
+      margin-bottom: 8px;
+      font-size: 22px;
+    }
+
+    .tarjeta p {
+      margin-bottom: 18px;
+      color: #555;
+    }
+
+    .fila {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .campo {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #333;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #cfd6df;
+      border-radius: 8px;
+      font-size: 15px;
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #134f7c;
+      box-shadow: 0 0 0 2px rgba(19,79,124,0.15);
+    }
+
+    .boton {
+      background: #0b2c4d;
+      color: white;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .boton:hover {
+      background: #134f7c;
+    }
+
+    .aviso {
+      display: none;
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .aviso.ok {
+      background: #e6f4ea;
+      color: #1e6b35;
+      border: 1px solid #9bd3a9;
+    }
+
+    .aviso.error {
+      background: #fdecea;
+      color: #8a1f11;
+      border: 1px solid #f1aaa3;
+    }
+
+    footer {
+      text-align: center;
+      background: #0b2c4d;
+      color: white;
+      padding: 18px;
+      margin-top: 40px;
+      font-size: 14px;
+    }
+
+    .nota {
+      font-size: 13px;
+      color: #666;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 700px) {
+      .fila {
+        grid-template-columns: 1fr;
+      }
+
+      header h1 {
+        font-size: 23px;
+      }
+
+      .tarjeta {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Gestión de Taller – Colegio Salesiano Deán Funes</h1>
+    <p>
+      Sistema interno para la carga de pedidos de materiales, envío de planificaciones anuales
+      y comunicación con Jefatura de Taller.
+    </p>
+  </header>
+
+  <main class="contenedor">
+
+    <section class="intro">
+      <p>
+        Este espacio permite a los docentes del área de Taller cargar pedidos de materiales,
+        enviar planificaciones anuales y comunicar información relevante a Jefatura de Taller.
+      </p>
+    </section>
+
+    <section class="grid">
+
+      <!-- FORMULARIO 1: PEDIDO DE MATERIALES -->
+      <div class="tarjeta">
+        <h2>1. Pedido de materiales</h2>
+        <p>Complete los datos del pedido para que pueda ser evaluado por Jefatura de Taller.</p>
+
+        <form 
+          action="https://formsubmit.co/tallercdf@donbosco.org.ar" 
+          method="POST" 
+          onsubmit="return validarFormulario(this)"
+        >
+          <input type="hidden" name="_subject" value="Nuevo pedido de materiales - Taller CDF">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+
+          <div class="fila">
+            <div class="campo">
+              <label>Nombre y apellido del docente *</label>
+              <input type="text" name="Docente" required>
+            </div>
+
+            <div class="campo">
+              <label>Correo electrónico *</label>
+              <input type="email" name="Correo del docente" required>
+            </div>
+          </div>
+
+          <div class="fila">
+            <div class="campo">
+              <label>Módulo o espacio curricular *</label>
+              <input type="text" name="Modulo" required>
+            </div>
+
+            <div class="campo">
+              <label>Curso / Año *</label>
+              <input type="text" name="Curso o año" placeholder="Ej: 3° año, 5° año, 7° año" required>
+            </div>
+          </div>
+
+          <div class="fila">
+            <div class="campo">
+              <label>Material solicitado *</label>
+              <input type="text" name="Material solicitado" required>
+            </div>
+
+            <div class="campo">
+              <label>Cantidad *</label>
+              <input type="number" name="Cantidad" min="1" required>
+            </div>
+          </div>
+
+          <div class="fila">
+            <div class="campo">
+              <label>Unidad de medida *</label>
+              <input type="text" name="Unidad de medida" placeholder="Ej: unidades, metros, litros, kg" required>
+            </div>
+
+            <div class="campo">
+              <label>Prioridad *</label>
+              <select name="Prioridad" required>
+                <option value="">Seleccionar prioridad</option>
+                <option value="Baja">Baja</option>
+                <option value="Media">Media</option>
+                <option value="Alta">Alta</option>
+                <option value="Urgente">Urgente</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label>Fecha en que se necesita el material *</label>
+            <input type="date" name="Fecha necesaria" required>
+          </div>
+
+          <div class="campo">
+            <label>Justificación del pedido *</label>
+            <textarea name="Justificacion" required></textarea>
+          </div>
+
+          <div class="campo">
+            <label>Observaciones adicionales</label>
+            <textarea name="Observaciones"></textarea>
+          </div>
+
+          <button class="boton" type="submit">Enviar pedido de materiales</button>
+
+          <div class="aviso ok">Formulario enviado correctamente.</div>
+          <div class="aviso error">Revise los campos obligatorios antes de enviar.</div>
+        </form>
+      </div>
+
+      <!-- FORMULARIO 2: PLANIFICACIÓN ANUAL -->
+      <div class="tarjeta">
+        <h2>2. Carga de planificación anual</h2>
+        <p>Adjunte la planificación anual correspondiente al módulo o espacio curricular.</p>
+
+        <form 
+          action="https://formsubmit.co/tallercdf@donbosco.org.ar" 
+          method="POST" 
+          enctype="multipart/form-data"
+          onsubmit="return validarFormulario(this)"
+        >
+          <input type="hidden" name="_subject" value="Nueva planificación anual - Taller CDF">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+
+          <div class="fila">
+            <div class="campo">
+              <label>Nombre y apellido del docente *</label>
+              <input type="text" name="Docente" required>
+            </div>
+
+            <div class="campo">
+              <label>Correo electrónico *</label>
+              <input type="email" name="Correo del docente" required>
+            </div>
+          </div>
+
+          <div class="fila">
+            <div class="campo">
+              <label>Módulo o espacio curricular *</label>
+              <input type="text" name="Modulo" required>
+            </div>
+
+            <div class="campo">
+              <label>Curso / Año *</label>
+              <input type="text" name="Curso o año" required>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label>Ciclo lectivo *</label>
+            <input type="number" name="Ciclo lectivo" placeholder="Ej: 2026" min="2020" max="2100" required>
+          </div>
+
+          <div class="campo">
+            <label>Adjuntar planificación anual *</label>
+            <input 
+              type="file" 
+              name="Planificacion anual" 
+              accept=".pdf,.doc,.docx,.xls,.xlsx,.odt" 
+              required
+            >
+            <p class="nota">Formatos sugeridos: PDF, Word o Excel.</p>
+          </div>
+
+          <div class="campo">
+            <label>Observaciones</label>
+            <textarea name="Observaciones"></textarea>
+          </div>
+
+          <button class="boton" type="submit">Enviar planificación anual</button>
+
+          <div class="aviso ok">Formulario enviado correctamente.</div>
+          <div class="aviso error">Revise los campos obligatorios antes de enviar.</div>
+        </form>
+      </div>
+
+      <!-- FORMULARIO 3: MENSAJE A JEFATURA -->
+      <div class="tarjeta">
+        <h2>3. Mensaje a Jefatura de Taller</h2>
+        <p>Utilice este espacio para comunicar consultas, novedades o situaciones relevantes.</p>
+
+        <form 
+          action="https://formsubmit.co/tallercdf@donbosco.org.ar" 
+          method="POST" 
+          onsubmit="return validarFormulario(this)"
+        >
+          <input type="hidden" name="_subject" value="Mensaje para Jefatura de Taller - CDF">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+
+          <div class="fila">
+            <div class="campo">
+              <label>Nombre y apellido *</label>
+              <input type="text" name="Nombre y apellido" required>
+            </div>
+
+            <div class="campo">
+              <label>Correo electrónico *</label>
+              <input type="email" name="Correo electronico" required>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label>Asunto *</label>
+            <input type="text" name="Asunto" required>
+          </div>
+
+          <div class="campo">
+            <label>Mensaje *</label>
+            <textarea name="Mensaje" required></textarea>
+          </div>
+
+          <button class="boton" type="submit">Enviar mensaje</button>
+
+          <div class="aviso ok">Formulario enviado correctamente.</div>
+          <div class="aviso error">Revise los campos obligatorios antes de enviar.</div>
+        </form>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    Colegio Salesiano Deán Funes – Área de Taller
+  </footer>
+
+  <script>
+    function validarFormulario(formulario) {
+      const camposObligatorios = formulario.querySelectorAll("[required]");
+      let valido = true;
+
+      const avisoOk = formulario.querySelector(".aviso.ok");
+      const avisoError = formulario.querySelector(".aviso.error");
+
+      avisoOk.style.display = "none";
+      avisoError.style.display = "none";
+
+      camposObligatorios.forEach(campo => {
+        if (!campo.value.trim()) {
+          campo.style.borderColor = "#c0392b";
+          valido = false;
+        } else {
+          campo.style.borderColor = "#cfd6df";
+        }
+      });
+
+      if (!valido) {
+        avisoError.style.display = "block";
+        return false;
+      }
+
+      avisoOk.style.display = "block";
+
+      return true;
+    }
+  </script>
+
+</body>
+</html>
